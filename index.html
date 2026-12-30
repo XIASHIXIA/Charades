@@ -580,295 +580,108 @@
     100% { opacity: 1; transform: scale(1); }
   }
 
-  /* ================= ACTIVE PLAY SCREEN ================= */
+  /* ================= ACTIVE PLAY SCREEN (ULTRA-CLEAN WORD ONLY) ================= */
   .play-screen {
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .play-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .play-badges {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-  }
-  .play-cat-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--surface-border);
-    font-size: 0.78rem;
-    font-weight: 800;
-    white-space: nowrap;
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .play-team-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 10px;
-    border-radius: 999px;
-    background: rgba(251, 191, 36, 0.2);
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    color: #fde68a;
-    font-size: 0.76rem;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-  .timer-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 78px;
-  }
-  .timer-text {
-    font-size: 1.85rem;
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    color: #ffffff;
-    transition: color 0.15s ease;
-  }
-  .timer-text.warn {
-    color: #fbbf24;
-  }
-  .timer-text.urgent {
-    color: #ff5b5b;
-    animation: urgentPulse 0.55s ease-in-out infinite alternate;
-  }
-  @keyframes urgentPulse {
-    from { transform: scale(1); }
-    to { transform: scale(1.16); }
-  }
-  .score-badge {
-    min-width: 52px;
-    height: 44px;
-    padding: 0 12px;
-    border-radius: 14px;
-    background: rgba(16, 185, 129, 0.22);
-    border: 1px solid rgba(16, 185, 129, 0.5);
-    color: #6ee7b7;
-    font-size: 1.1rem;
-    font-weight: 900;
-    display: inline-flex;
+    padding: 0;
     align-items: center;
     justify-content: center;
-    font-variant-numeric: tabular-nums;
-  }
-  .score-badge.bump {
-    animation: scoreBump 0.28s ease;
-  }
-  @keyframes scoreBump {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.24); }
-    100% { transform: scale(1); }
+    touch-action: none;
+    background: radial-gradient(circle at 50% 45%, #161f3d 0%, #090e1c 75%, #060913 100%);
   }
 
   .timer-bar-track {
-    width: 100%;
-    height: 8px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
     overflow: hidden;
-    flex-shrink: 0;
+    z-index: 25;
+    pointer-events: none;
   }
   .timer-bar-fill {
     height: 100%;
     width: 100%;
-    border-radius: 999px;
     background: linear-gradient(90deg, #10b981 0%, #38bdf8 100%);
-    transition: width 0.25s linear, background 0.25s ease;
+    transition: width 0.2s linear, background 0.25s ease;
   }
   .timer-bar-fill.warn {
     background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
   }
   .timer-bar-fill.urgent {
     background: linear-gradient(90deg, #dc2626 0%, #f87171 100%);
+    animation: barUrgentPulse 0.5s ease-in-out infinite alternate;
+  }
+  @keyframes barUrgentPulse {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
   }
 
-  /* Arena layout: Portrait stacks Card above 2 buttons; Landscape puts Pass | Card | Got It */
-  .play-arena {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-rows: 1fr auto;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+  .corner-pause-btn {
+    position: fixed;
+    top: max(12px, calc(var(--sat) + 6px));
+    right: max(12px, calc(var(--sar) + 6px));
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    opacity: 0.28;
+    z-index: 30;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+  .corner-pause-btn:active,
+  .corner-pause-btn:hover {
+    opacity: 0.9;
   }
 
   .word-stage {
-    grid-column: 1 / -1;
+    width: 100%;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 0;
-    perspective: 1200px;
+    padding: max(24px, var(--sat)) max(24px, var(--sar)) max(24px, var(--sab)) max(24px, var(--sal));
+    touch-action: none;
+    overflow: hidden;
   }
 
   .word-card {
     width: 100%;
     height: 100%;
-    max-height: 460px;
-    border-radius: 28px;
-    background: linear-gradient(155deg, #ffffff 0%, #eef2ff 100%);
-    color: #0f172a;
-    padding: 24px 20px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 14px;
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), inset 0 -6px 0 rgba(99, 102, 241, 0.14);
-    position: relative;
-    overflow: hidden;
     touch-action: none;
     will-change: transform;
-    transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.15), box-shadow 0.15s ease;
+    transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.15);
   }
   .word-card.swiping {
     transition: none;
   }
-  .word-card.swipe-got {
-    box-shadow: 0 22px 50px rgba(16, 185, 129, 0.45), inset 0 0 0 5px #10b981;
-  }
-  .word-card.swipe-pass {
-    box-shadow: 0 22px 50px rgba(245, 158, 11, 0.45), inset 0 0 0 5px #f59e0b;
-  }
-  .swipe-badge {
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%) scale(0.85);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.1s ease, transform 0.1s ease;
-    z-index: 4;
-  }
-  .swipe-badge.show-got {
-    background: #10b981;
-    color: #022c22;
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
-  }
-  .swipe-badge.show-pass {
-    background: #f59e0b;
-    color: #451a03;
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
-  }
   .word-card.anim-in {
-    animation: cardEnter 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    animation: wordPopIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
   }
-  @keyframes cardEnter {
-    from { opacity: 0; transform: scale(0.92) rotateY(14deg); }
-    to { opacity: 1; transform: scale(1) rotateY(0deg); }
+  @keyframes wordPopIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
   }
-  .word-card-cat {
-    font-size: 0.78rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: rgba(99, 102, 241, 0.12);
-    color: #4338ca;
-  }
+
   .word-text {
     margin: 0;
-    font-size: clamp(2.1rem, 11vw, 4.6rem);
+    font-size: clamp(2.8rem, 15vw, 6.2rem);
     font-weight: 900;
-    line-height: 1.06;
+    line-height: 1.05;
     letter-spacing: -0.03em;
-    color: #0f172a;
+    color: #ffffff;
+    text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45);
     word-break: break-word;
     max-width: 100%;
-  }
-  .word-sub {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #64748b;
-  }
-
-  .tilt-status {
-    display: none;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(15, 23, 42, 0.08);
-    color: #475569;
-  }
-  .tilt-status.active {
-    display: inline-flex;
-  }
-  .tilt-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #10b981;
-  }
-
-  /* Split action buttons */
-  .action-btn {
-    border-radius: 24px;
-    min-height: 104px;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 1.18rem;
-    font-weight: 900;
-    letter-spacing: 0.03em;
-    color: #ffffff;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    position: relative;
-    overflow: hidden;
-  }
-  .action-btn.pass-btn {
-    background: linear-gradient(160deg, #f59e0b 0%, #d97706 100%);
-    color: #451a03;
-    box-shadow: 0 10px 26px var(--pass-glow), inset 0 2px 0 rgba(255, 255, 255, 0.35);
-  }
-  .action-btn.got-btn {
-    background: linear-gradient(160deg, #10b981 0%, #059669 100%);
-    color: #022c22;
-    box-shadow: 0 10px 26px var(--got-it-glow), inset 0 2px 0 rgba(255, 255, 255, 0.35);
-  }
-  .action-btn:active {
-    transform: scale(0.95);
-    filter: brightness(1.08);
-  }
-  .action-sub {
-    font-size: 0.72rem;
-    font-weight: 800;
-    opacity: 0.78;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .play-controls-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-shrink: 0;
   }
   .ctrl-pill {
     flex: 1;
@@ -1212,20 +1025,8 @@
     .controls-row { grid-template-columns: 1fr 1fr; }
     .primary-cta { min-height: 48px; font-size: 1.02rem; }
 
-    /* Active Play: Heads Up! side-by-side Pass | Card | Got It */
-    .play-screen { gap: 6px; }
-    .play-arena {
-      grid-template-rows: 1fr;
-      grid-template-columns: minmax(112px, 19%) 1fr minmax(112px, 19%);
-      gap: 10px;
-    }
-    .pass-btn { order: 1; grid-column: 1; grid-row: 1; min-height: 0; }
-    .word-stage { order: 2; grid-column: 2; grid-row: 1; }
-    .got-btn { order: 3; grid-column: 3; grid-row: 1; min-height: 0; }
-    .word-card { max-height: none; padding: 14px 18px; gap: 8px; }
-    .word-text { font-size: clamp(2.1rem, 11vh, 4.4rem); }
-    .timer-text { font-size: 1.5rem; }
-    .ctrl-pill { min-height: 40px; font-size: 0.8rem; }
+    /* Active Play: giant full-viewport word in Landscape */
+    .word-text { font-size: clamp(3rem, 19vh, 7.2rem); }
 
     /* Countdown */
     .cd-number { font-size: clamp(5rem, 40vh, 9.5rem); }
@@ -1253,8 +1054,7 @@
   /* Narrow phone tweaks */
   @media (max-width: 360px) {
     .controls-row { grid-template-columns: 1fr; }
-    .word-text { font-size: clamp(1.9rem, 10vw, 3.6rem); }
-    .action-btn { min-height: 92px; }
+    .word-text { font-size: clamp(2.4rem, 13.5vw, 4.6rem); }
   }
 </style>
 </head>
@@ -1354,7 +1154,7 @@
           </div>
           <div id="tiltDesc" class="tilt-desc">Tilt down for Got It, up for Pass. Tap &amp; Swipe always stay active.</div>
         </div>
-        <button type="button" id="tiltSwitch" class="switch" role="switch" aria-checked="false" aria-label="Enable Tilt to Play">
+        <button type="button" id="tiltSwitch" class="switch on" role="switch" aria-checked="true" aria-label="Enable Tilt to Play">
           <span class="switch-knob"></span>
         </button>
       </div>
@@ -1382,71 +1182,24 @@
   <button type="button" id="cdCancelBtn" class="ctrl-pill" style="flex:0; min-width:130px; padding:0 20px;">Cancel</button>
 </section>
 
-<!-- ================= ACTIVE PLAY SCREEN ================= -->
+<!-- ================= ACTIVE PLAY SCREEN (WORD ONLY) ================= -->
 <section id="playScreen" class="screen play-screen" aria-label="Active Round">
-  <div class="play-top">
-    <div class="play-badges">
-      <div id="playCatPill" class="play-cat-pill"></div>
-      <div id="playTeamPill" class="play-team-pill" style="display:none;"></div>
-    </div>
-    <div class="timer-wrap">
-      <div id="timerText" class="timer-text">1:00</div>
-    </div>
-    <div id="scoreBadge" class="score-badge">0</div>
-  </div>
-
   <div class="timer-bar-track" aria-hidden="true">
     <div id="timerBarFill" class="timer-bar-fill"></div>
   </div>
 
-  <main class="play-arena">
-    <div class="word-stage">
-      <div id="wordCard" class="word-card">
-        <div id="swipeBadge" class="swipe-badge" aria-hidden="true"></div>
-        <div id="wordCardCat" class="word-card-cat">Movies &amp; TV</div>
-        <h2 id="wordText" class="word-text">Loading...</h2>
-        <div id="wordSub" class="word-sub">Swipe →/↑ Got It &bull; ←/↓ Pass</div>
-        <div id="tiltStatus" class="tilt-status">
-          <span class="tilt-dot"></span>
-          <span id="tiltStatusText">Tilt ↓ Got It • ↑ Pass</span>
-        </div>
-      </div>
+  <button type="button" id="pauseBtn" class="corner-pause-btn" aria-label="Pause or Exit Round">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+      <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+    </svg>
+  </button>
+
+  <main id="wordStage" class="word-stage">
+    <div id="wordCard" class="word-card">
+      <h2 id="wordText" class="word-text">Loading...</h2>
     </div>
-
-    <button type="button" id="passBtn" class="action-btn pass-btn" aria-label="Pass Word">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-      <span>PASS</span>
-      <span class="action-sub">Skip</span>
-    </button>
-
-    <button type="button" id="gotBtn" class="action-btn got-btn" aria-label="Got It">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"></polyline>
-      </svg>
-      <span>GOT IT</span>
-      <span class="action-sub">+1 Point</span>
-    </button>
   </main>
-
-  <div class="play-controls-bar">
-    <button type="button" id="playMuteBtn" class="ctrl-pill" aria-label="Toggle Sound">
-      <svg id="playSoundIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></svg>
-      <span id="playMuteLabel">Sound</span>
-    </button>
-    <button type="button" id="pauseBtn" class="ctrl-pill" aria-label="Pause Round">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-      </svg>
-      <span>Pause</span>
-    </button>
-    <button type="button" id="endRoundBtn" class="ctrl-pill end-pill" aria-label="End Round">
-      <span>End Round</span>
-    </button>
-  </div>
 </section>
 
 <!-- ================= SUMMARY SCREEN ================= -->
@@ -1505,6 +1258,7 @@
     <h2 id="pauseTitle" class="modal-title">Paused</h2>
     <p class="modal-text">The word is hidden so no one peeks! Ready to jump back in?</p>
     <button type="button" id="resumeBtn" class="primary-cta">Resume Round</button>
+    <button type="button" id="endRoundBtn" class="secondary-cta">End Round &amp; Score</button>
     <button type="button" id="restartRoundBtn" class="secondary-cta">Restart Round</button>
     <button type="button" id="quitToHomeBtn" class="secondary-cta" style="color:#fecaca;">Back to Home</button>
   </div>
@@ -1516,8 +1270,8 @@
     <h2 id="howTitle" class="modal-title">How to Play</h2>
     <ul class="how-list">
       <li><span class="how-icon">🎬</span><span><strong>Act it out:</strong> Mime the word or phrase without speaking, spelling, or pointing directly at objects.</span></li>
-      <li><span class="how-icon">✅</span><span><strong>Score fast:</strong> Tap <strong>Got It</strong> / <strong>Pass</strong>, or <strong>swipe the card</strong> right/up for Got It and left/down to Pass.</span></li>
-      <li><span class="how-icon">📱</span><span><strong>Optional Tilt Mode:</strong> In Safari, turn your iPhone sideways in Landscape and enable <em>Tilt-to-Play</em> (tilt down = Got It, up = Pass).</span></li>
+      <li><span class="how-icon">📱</span><span><strong>Tilt-to-Play (Default):</strong> Hold your iPhone sideways in Landscape — tilt down for <strong>Got It</strong> (green flash), tilt up to <strong>Pass</strong> (amber flash).</span></li>
+      <li><span class="how-icon">👆</span><span><strong>Swipe anytime:</strong> Swipe anywhere on the screen <strong>right/up</strong> for Got It, or <strong>left/down</strong> to Pass.</span></li>
       <li><span class="how-icon">🏆</span><span><strong>Team Mode:</strong> Switch to <em>2 Teams</em> to alternate turns with a live scoreboard. Tap a team name to rename it!</span></li>
       <li><span class="how-icon">✏️</span><span><strong>Fix a call:</strong> On the summary screen, tap any word to flip it between Got It and Passed.</span></li>
     </ul>
@@ -1796,7 +1550,8 @@
   /* =========================================================
    * 2. STATE & PERSISTENCE (sandbox-safe try/catch localStorage)
    * ========================================================= */
-  const STORAGE_KEY = 'charades_party_v1';
+  const STORAGE_KEY = 'charades_party_v2';
+  const LEGACY_STORAGE_KEY = 'charades_party_v1';
 
   const defaultState = {
     mode: 'quick',           // 'quick' | 'team'
@@ -1804,7 +1559,7 @@
     categoryId: 'movies',
     timerSeconds: 60,
     muted: false,
-    tiltEnabled: false,
+    tiltEnabled: true,
     teams: [
       { name: 'Team 1', score: 0 },
       { name: 'Team 2', score: 0 }
@@ -1813,12 +1568,31 @@
     usedMap: {}              // key: `${catId}_${audience}` -> array of word strings
   };
 
+  let motionPermissionGranted = false;
   let state = loadState();
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return structuredCloneFallback(defaultState);
+      if (!raw) {
+        const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacyRaw) {
+          const legacy = JSON.parse(legacyRaw);
+          return {
+            ...structuredCloneFallback(defaultState),
+            ...legacy,
+            tiltEnabled: true,
+            teams: Array.isArray(legacy.teams) && legacy.teams.length === 2
+              ? legacy.teams.map((t, i) => ({
+                  name: typeof t.name === 'string' && t.name.trim() ? t.name.trim().slice(0, 18) : `Team ${i + 1}`,
+                  score: Number.isFinite(t.score) ? t.score : 0
+                }))
+              : structuredCloneFallback(defaultState.teams),
+            usedMap: legacy.usedMap && typeof legacy.usedMap === 'object' ? legacy.usedMap : {}
+          };
+        }
+        return structuredCloneFallback(defaultState);
+      }
       const parsed = JSON.parse(raw);
       return {
         ...structuredCloneFallback(defaultState),
@@ -2027,9 +1801,6 @@
 
     homeMuteBtn: document.getElementById('homeMuteBtn'),
     homeSoundIcon: document.getElementById('homeSoundIcon'),
-    playMuteBtn: document.getElementById('playMuteBtn'),
-    playSoundIcon: document.getElementById('playSoundIcon'),
-    playMuteLabel: document.getElementById('playMuteLabel'),
 
     howToBtn: document.getElementById('howToBtn'),
     howModal: document.getElementById('howModal'),
@@ -2064,20 +1835,10 @@
     cdHint: document.getElementById('cdHint'),
     cdCancelBtn: document.getElementById('cdCancelBtn'),
 
-    playCatPill: document.getElementById('playCatPill'),
-    playTeamPill: document.getElementById('playTeamPill'),
-    timerText: document.getElementById('timerText'),
     timerBarFill: document.getElementById('timerBarFill'),
-    scoreBadge: document.getElementById('scoreBadge'),
+    wordStage: document.getElementById('wordStage'),
     wordCard: document.getElementById('wordCard'),
-    swipeBadge: document.getElementById('swipeBadge'),
-    wordCardCat: document.getElementById('wordCardCat'),
     wordText: document.getElementById('wordText'),
-    wordSub: document.getElementById('wordSub'),
-    tiltStatus: document.getElementById('tiltStatus'),
-    tiltStatusText: document.getElementById('tiltStatusText'),
-    passBtn: document.getElementById('passBtn'),
-    gotBtn: document.getElementById('gotBtn'),
     pauseBtn: document.getElementById('pauseBtn'),
     endRoundBtn: document.getElementById('endRoundBtn'),
 
@@ -2145,9 +1906,7 @@
     const offPath = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
     const path = state.muted ? offPath : onPath;
     el.homeSoundIcon.innerHTML = path;
-    el.playSoundIcon.innerHTML = path;
     el.homeMuteBtn.classList.toggle('muted', state.muted);
-    el.playMuteLabel.textContent = state.muted ? 'Muted' : 'Sound';
   }
 
   function renderHome() {
@@ -2237,33 +1996,69 @@
     return false;
   }
 
-  function toggleTiltMode() {
-    // CRITICAL FOR iOS 13+ SAFARI:
-    // Start requestPermission() synchronously as the VERY FIRST line in this
-    // click handler (no unlockAudio, sfx, or await before it) so transient
-    // user activation is preserved.
-    let motionPermPromise = null;
-    let orientPermPromise = null;
-    const turningOn = !state.tiltEnabled;
+  function startSyncMotionPermissionRequest() {
     const hasMotionReq = typeof window.DeviceMotionEvent !== 'undefined'
       && typeof DeviceMotionEvent.requestPermission === 'function';
     const hasOrientReq = typeof window.DeviceOrientationEvent !== 'undefined'
       && typeof DeviceOrientationEvent.requestPermission === 'function';
+    if (hasMotionReq) {
+      try {
+        return DeviceMotionEvent.requestPermission();
+      } catch (_) {
+        return Promise.reject(new Error('sync_error'));
+      }
+    }
+    if (hasOrientReq) {
+      try {
+        return DeviceOrientationEvent.requestPermission();
+      } catch (_) {
+        return Promise.reject(new Error('sync_error'));
+      }
+    }
+    return null;
+  }
 
-    if (turningOn && hasMotionReq) {
-      try {
-        motionPermPromise = DeviceMotionEvent.requestPermission();
-      } catch (_) {
-        motionPermPromise = Promise.reject(new Error('sync_error'));
+  function handleMotionPermissionOutcome(permPromise, fromStartButton) {
+    const embedded = isEmbeddedContext() || isPolicyBlocked();
+    permPromise.then((res) => {
+      if (res === 'granted') {
+        motionPermissionGranted = true;
+        state.tiltEnabled = true;
+        el.tiltDesc.textContent = 'Tilt Mode ON — best in Landscape (hold on forehead or chest).';
+        if (!fromStartButton) showToast('Tilt-to-Play enabled!');
+        if (round.phase === 'playing') attachTiltListener();
+      } else {
+        motionPermissionGranted = false;
+        if (!fromStartButton) state.tiltEnabled = false;
+        if (embedded) {
+          el.tiltDesc.textContent = 'This in-app preview blocks motion sensors. Open in Safari for Tilt-to-Play — Swipe works right now!';
+          showToast('Preview blocks tilt — swipe the word!', 3000);
+        } else {
+          el.tiltDesc.textContent = 'Allow Motion & Orientation Access in iOS Settings > Safari, then reload. Swipe controls work right now!';
+          showToast('Swipe right/up = Got It, left/down = Pass', 3000);
+        }
       }
-    }
-    if (turningOn && hasOrientReq && !hasMotionReq) {
-      try {
-        orientPermPromise = DeviceOrientationEvent.requestPermission();
-      } catch (_) {
-        orientPermPromise = Promise.reject(new Error('sync_error'));
+      saveState();
+      if (round.phase === 'home') renderHome();
+    }).catch(() => {
+      motionPermissionGranted = false;
+      if (!fromStartButton) state.tiltEnabled = false;
+      if (embedded) {
+        el.tiltDesc.textContent = 'This in-app preview blocks motion sensors. Open in Safari for Tilt-to-Play — Swipe works right now!';
+        showToast('Preview blocks tilt — swipe the word!', 3000);
+      } else {
+        el.tiltDesc.textContent = 'Could not access motion sensors. Swipe controls work right now!';
+        showToast('Swipe right/up = Got It, left/down = Pass', 3000);
       }
-    }
+      saveState();
+      if (round.phase === 'home') renderHome();
+    });
+  }
+
+  function toggleTiltMode() {
+    // Call requestPermission() synchronously as the VERY FIRST line inside click handler
+    const turningOn = !state.tiltEnabled;
+    const permPromise = turningOn ? startSyncMotionPermissionRequest() : null;
 
     unlockAudio();
     sfx.tap();
@@ -2271,65 +2066,35 @@
     if (!turningOn) {
       state.tiltEnabled = false;
       detachTiltListener();
-      el.tiltDesc.textContent = 'Tilt down for Got It, up for Pass. Tap & Swipe always stay active.';
+      el.tiltDesc.textContent = 'Tilt OFF — swipe right/up for Got It, left/down to Pass.';
       saveState();
       renderHome();
       return;
     }
 
     const embedded = isEmbeddedContext() || isPolicyBlocked();
-
     if (typeof window.DeviceMotionEvent === 'undefined' && typeof window.DeviceOrientationEvent === 'undefined') {
       state.tiltEnabled = false;
       el.tiltDesc.textContent = embedded
-        ? 'This in-app preview blocks phone motion sensors. Open directly in Safari for Tilt — Tap & Swipe work right here!'
-        : 'Motion sensors are unavailable on this device. Tap & Swipe controls are ready!';
-      showToast('Use Tap or Swipe controls on the card!');
+        ? 'This in-app preview blocks phone motion sensors. Open directly in Safari for Tilt — Swipe works right here!'
+        : 'Motion sensors are unavailable on this device. Swipe controls are ready!';
+      showToast('Swipe right/up = Got It, left/down = Pass');
       saveState();
       renderHome();
       return;
     }
 
-    const permPromise = motionPermPromise || orientPermPromise;
     if (permPromise) {
-      permPromise.then((res) => {
-        if (res === 'granted') {
-          state.tiltEnabled = true;
-          el.tiltDesc.textContent = 'Tilt Mode ON — best in Landscape (hold on forehead or chest).';
-          showToast('Tilt-to-Play enabled!');
-        } else {
-          state.tiltEnabled = false;
-          if (embedded) {
-            el.tiltDesc.textContent = 'This in-app preview blocks motion sensors. Open in Safari for Tilt-to-Play — Tap & Swipe work right now!';
-            showToast('Preview blocks tilt — swipe or tap the card!', 3200);
-          } else {
-            el.tiltDesc.textContent = 'Allow Motion & Orientation Access in iOS Settings > Safari, then reload. Tap & Swipe are ready now!';
-            showToast('Enable Motion Access in Settings > Safari.', 3200);
-          }
-        }
-        saveState();
-        renderHome();
-      }).catch(() => {
-        state.tiltEnabled = false;
-        if (embedded) {
-          el.tiltDesc.textContent = 'This in-app preview blocks motion sensors. Open in Safari for Tilt-to-Play — Tap & Swipe work right now!';
-          showToast('Preview blocks tilt — swipe or tap the card!', 3200);
-        } else {
-          el.tiltDesc.textContent = 'Could not access motion sensors. Check iOS Settings > Safari > Motion Access, or use Tap & Swipe.';
-          showToast('Tilt unavailable — use Tap or Swipe.', 3000);
-        }
-        saveState();
-        renderHome();
-      });
+      handleMotionPermissionOutcome(permPromise, false);
       return;
     }
 
-    // Non-iOS or older browsers without requestPermission()
     if (embedded) {
       state.tiltEnabled = false;
-      el.tiltDesc.textContent = 'This in-app preview blocks motion sensors. Open in Safari for Tilt-to-Play — Tap & Swipe work right now!';
-      showToast('Preview blocks tilt — swipe or tap the card!', 3200);
+      el.tiltDesc.textContent = 'This in-app preview blocks motion sensors. Open in Safari for Tilt-to-Play — Swipe works right now!';
+      showToast('Preview blocks tilt — swipe the word!', 3000);
     } else {
+      motionPermissionGranted = true;
       state.tiltEnabled = true;
       el.tiltDesc.textContent = 'Tilt Mode ON — tilt down for Got It, up for Pass.';
       showToast('Tilt-to-Play enabled!');
@@ -2355,7 +2120,6 @@
       // Neutral return zone re-arms the tilt trigger
       if (Math.abs(z) < 3.8) {
         tiltArmed = true;
-        el.tiltStatusText.textContent = 'Tilt ↓ Got It • ↑ Pass';
         return;
       }
 
@@ -2364,12 +2128,10 @@
       if (z <= -6.8) {
         tiltArmed = false;
         tiltCooldownUntil = now + 1100;
-        el.tiltStatusText.textContent = 'GOT IT! Return to center';
         handleWordAction('got');
       } else if (z >= 6.8) {
         tiltArmed = false;
         tiltCooldownUntil = now + 1100;
-        el.tiltStatusText.textContent = 'PASS! Return to center';
         handleWordAction('pass');
       }
     };
@@ -2393,7 +2155,18 @@
   }
 
   function startCountdown() {
+    // CRITICAL FOR iOS 13+ SAFARI: trigger permission request synchronously
+    // on the VERY FIRST line of Start Round tap handler when Tilt is ON.
+    let startPermPromise = null;
+    if (state.tiltEnabled && !motionPermissionGranted) {
+      startPermPromise = startSyncMotionPermissionRequest();
+    }
+
     unlockAudio();
+    if (startPermPromise) {
+      handleMotionPermissionOutcome(startPermPromise, true);
+    }
+
     clearTimers();
     detachTiltListener();
 
@@ -2415,8 +2188,8 @@
       el.cdTeam.style.display = 'none';
     }
     el.cdHint.textContent = state.tiltEnabled
-      ? 'Landscape Tilt Ready: down for Got It, up for Pass'
-      : 'Hold steady — get ready to act!';
+      ? 'Tilt ↓ Got It • ↑ Pass (or swipe anytime)'
+      : 'Swipe →/↑ Got It • ←/↓ Pass';
 
     showScreen('countdown');
 
@@ -2447,19 +2220,6 @@
 
   function beginActivePlay() {
     clearTimers();
-    const activeCat = CATEGORIES.find(c => c.id === state.categoryId) || CATEGORIES[0];
-
-    el.playCatPill.textContent = `${activeCat.emoji} ${activeCat.name}`;
-    if (state.mode === 'team') {
-      el.playTeamPill.style.display = 'inline-flex';
-      el.playTeamPill.textContent = state.teams[state.activeTeamIndex].name;
-    } else {
-      el.playTeamPill.style.display = 'none';
-    }
-
-    el.scoreBadge.textContent = '0';
-    el.tiltStatus.classList.toggle('active', state.tiltEnabled);
-    el.tiltStatusText.textContent = 'Tilt ↓ Got It • ↑ Pass';
     el.pauseModal.classList.remove('open');
 
     showScreen('playing');
@@ -2502,29 +2262,26 @@
     const ceilSec = Math.ceil(round.remaining);
     const pct = round.duration > 0 ? Math.max(0, Math.min(100, (round.remaining / round.duration) * 100)) : 0;
 
-    el.timerText.textContent = formatTime(ceilSec);
     el.timerBarFill.style.width = `${pct}%`;
 
     const isUrgent = ceilSec <= 10 && ceilSec > 0;
     const isWarn = ceilSec <= 15 && !isUrgent;
 
-    el.timerText.classList.toggle('urgent', isUrgent);
-    el.timerText.classList.toggle('warn', isWarn);
     el.timerBarFill.classList.toggle('urgent', isUrgent);
     el.timerBarFill.classList.toggle('warn', isWarn);
   }
 
   function presentWord(wordObj) {
     round.currentWord = wordObj;
-    el.wordCardCat.textContent = wordObj.catName;
     el.wordText.textContent = wordObj.t;
 
-    // Dynamically tighten font size slightly for longer phrases
+    // Scale responsively so even longer phrases look huge & crisp from across a room
     const len = wordObj.t.length;
-    if (len > 20) {
-      el.wordText.style.fontSize = 'clamp(1.65rem, 7.8vw, 3.2rem)';
+    const isLand = window.innerWidth > window.innerHeight && window.innerHeight <= 540;
+    if (len > 22) {
+      el.wordText.style.fontSize = isLand ? 'clamp(2.1rem, 12vh, 4.4rem)' : 'clamp(2rem, 10vw, 3.8rem)';
     } else if (len > 13) {
-      el.wordText.style.fontSize = 'clamp(1.9rem, 9.2vw, 3.9rem)';
+      el.wordText.style.fontSize = isLand ? 'clamp(2.5rem, 15vh, 5.6rem)' : 'clamp(2.35rem, 12vw, 4.8rem)';
     } else {
       el.wordText.style.fontSize = '';
     }
@@ -2549,10 +2306,6 @@
       round.score += 1;
       sfx.gotIt();
       triggerFlash('flash-got');
-      el.scoreBadge.textContent = String(round.score);
-      el.scoreBadge.classList.remove('bump');
-      void el.scoreBadge.offsetWidth;
-      el.scoreBadge.classList.add('bump');
     } else {
       sfx.pass();
       triggerFlash('flash-pass');
@@ -2696,7 +2449,6 @@
     if (!state.muted) sfx.tap();
   }
   el.homeMuteBtn.addEventListener('click', toggleMute);
-  el.playMuteBtn.addEventListener('click', toggleMute);
 
   // Mode segmented buttons
   document.querySelectorAll('[data-mode]').forEach(btn => {
@@ -2791,8 +2543,6 @@
   });
 
   // Active play controls
-  el.gotBtn.addEventListener('click', () => handleWordAction('got'));
-  el.passBtn.addEventListener('click', () => handleWordAction('pass'));
   el.pauseBtn.addEventListener('click', pauseRound);
   el.endRoundBtn.addEventListener('click', () => finishRound(false));
 
@@ -2846,15 +2596,13 @@
   const SWIPE_THRESHOLD = 62;
 
   function resetCardTransform() {
-    el.wordCard.classList.remove('swiping', 'swipe-got', 'swipe-pass');
+    el.wordCard.classList.remove('swiping');
     el.wordCard.style.transform = '';
-    el.swipeBadge.className = 'swipe-badge';
-    el.swipeBadge.textContent = '';
   }
 
   function onCardStart(clientX, clientY) {
     if (round.phase !== 'playing' || round.actionLocked) return;
-    swipeState = { startX: clientX, startY: clientY, dx: 0, dy: 0, moved: false };
+    swipeState = { startX: clientX, startY: clientY, dx: 0, dy: 0 };
     el.wordCard.classList.add('swiping');
   }
 
@@ -2864,27 +2612,9 @@
     const dy = clientY - swipeState.startY;
     swipeState.dx = dx;
     swipeState.dy = dy;
-    if (Math.hypot(dx, dy) > 8) swipeState.moved = true;
 
-    const rot = Math.max(-14, Math.min(14, dx * 0.055));
-    el.wordCard.style.transform = `translate3d(${dx * 0.85}px, ${dy * 0.6}px, 0) rotate(${rot}deg)`;
-
-    const absX = Math.abs(dx);
-    const absY = Math.abs(dy);
-    const isGot = absX >= absY ? dx > 24 : dy < -24;
-    const isPass = absX >= absY ? dx < -24 : dy > 24;
-
-    el.wordCard.classList.toggle('swipe-got', isGot);
-    el.wordCard.classList.toggle('swipe-pass', isPass);
-    if (isGot) {
-      el.swipeBadge.className = 'swipe-badge show-got';
-      el.swipeBadge.textContent = 'GOT IT ✓';
-    } else if (isPass) {
-      el.swipeBadge.className = 'swipe-badge show-pass';
-      el.swipeBadge.textContent = 'PASS →';
-    } else {
-      el.swipeBadge.className = 'swipe-badge';
-    }
+    const rot = Math.max(-10, Math.min(10, dx * 0.04));
+    el.wordCard.style.transform = `translate3d(${dx * 0.85}px, ${dy * 0.65}px, 0) rotate(${rot}deg)`;
   }
 
   function onCardEnd() {
@@ -2910,20 +2640,20 @@
     if (action) handleWordAction(action);
   }
 
-  el.wordCard.addEventListener('touchstart', (e) => {
+  el.wordStage.addEventListener('touchstart', (e) => {
     if (e.touches.length !== 1) return;
     onCardStart(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: true });
-  el.wordCard.addEventListener('touchmove', (e) => {
+  el.wordStage.addEventListener('touchmove', (e) => {
     if (!swipeState || e.touches.length !== 1) return;
     e.preventDefault();
     onCardMove(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: false });
-  el.wordCard.addEventListener('touchend', onCardEnd, { passive: true });
-  el.wordCard.addEventListener('touchcancel', () => { swipeState = null; resetCardTransform(); }, { passive: true });
+  el.wordStage.addEventListener('touchend', onCardEnd, { passive: true });
+  el.wordStage.addEventListener('touchcancel', () => { swipeState = null; resetCardTransform(); }, { passive: true });
 
   // Mouse drag support for desktop/preview testing
-  el.wordCard.addEventListener('mousedown', (e) => {
+  el.wordStage.addEventListener('mousedown', (e) => {
     if (e.button !== 0) return;
     onCardStart(e.clientX, e.clientY);
   });
